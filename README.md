@@ -123,7 +123,7 @@ Der Code liegt in [`tool/src/main/kotlin/io/github/foxskat`](tool/src/main/kotli
 Die Bildschirmfotos liegen in [`docs/screenshots`](docs/screenshots). Bright Market zeigt sie von dort
 automatisch an, sortiert nach Dateinamen (`1-…`, `2-…`, `3-…`).
 
-Der Rest des Repos ist die [Light SDK](https://github.com/lightphone/light-sdk) (Stand Oktober 2026),
+Der Rest des Repos ist die [Light SDK](https://github.com/lightphone/light-sdk) (Version 0.2.15, Stand Dezember 2026),
 deren ursprüngliche README in `README.light-sdk.md` liegt.
 
 ## Für die offizielle Tool-Bibliothek
