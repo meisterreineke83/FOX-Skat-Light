@@ -128,7 +128,7 @@ class NameEditorScreen(
                 modifier = Modifier.background(LightThemeTokens.colors.background),
                 submitLabel = "OK",
                 singleLine = true,
-                initialCaps = true,
+                autoCapitalize = true,
             )
         }
     }
