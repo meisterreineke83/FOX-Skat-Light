@@ -1,10 +1,10 @@
 [tool]
 id = "io.github.foxskat"
 label = "Skat"
-versionCode = 12
-versionName = "0.4.5"
-# Skat läuft komplett offline, deshalb braucht das Tool keine Berechtigungen.
-permissions = []
+versionCode = 13
+versionName = "0.5.0"
+# Gespielt wird offline. Internet nur für die tägliche Update-Prüfung bei GitHub.
+permissions = ["android.permission.INTERNET"]
 capabilities = []
 # for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true
 # serverPackage = "com.thelightphone.sdk.emulator"

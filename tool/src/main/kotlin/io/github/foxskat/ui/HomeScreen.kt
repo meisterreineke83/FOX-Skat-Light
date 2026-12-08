@@ -21,12 +21,14 @@ class HomeViewModel(dataStore: DataStore<Preferences>) : LightViewModel<Unit>() 
     val prefs = Prefs(dataStore)
     val sheet = Table.sheet
     val version = Table.version
+    val newerVersion = UpdateCheck.newerVersion
 
     init {
         viewModelScope.launch {
             prefs.applyTheme()
             Table.ensureLoaded(prefs)
         }
+        viewModelScope.launch { UpdateCheck.run(prefs) }
     }
 }
 
@@ -43,16 +45,17 @@ class HomeScreen(sealedActivity: SealedLightActivity) :
     override fun Content() {
         val sheet by viewModel.sheet.collectAsState()
         val version by viewModel.version.collectAsState()
+        val newerVersion by viewModel.newerVersion.collectAsState()
         val running = Table.round?.let { it.phase != Phase.FINISHED && it.phase != Phase.PASSED_IN } == true
 
         // Names and the running game live outside Compose state; rebuild when they change.
         key(version) {
-            Menu(running, sheet)
+            Menu(running, sheet, newerVersion)
         }
     }
 
     @Composable
-    private fun Menu(running: Boolean, sheet: ScoreSheet) {
+    private fun Menu(running: Boolean, sheet: ScoreSheet, newerVersion: String?) {
         ToolScaffold(title = "Skat", onBack = null) {
             MenuItem(if (running) "WEITERSPIELEN" else "SPIELEN") {
                 navigateTo(::GameScreen)
@@ -67,6 +70,9 @@ class HomeScreen(sealedActivity: SealedLightActivity) :
                 "Du spielst gegen ${Texts.seatName(1)} (links) und ${Texts.seatName(2)} (rechts). " +
                     "Tippe eine Karte an und tippe noch einmal, um sie zu spielen."
             )
+            if (newerVersion != null) {
+                HintText("Neue Version $newerVersion verfügbar (du hast ${UpdateCheck.currentVersion}).")
+            }
         }
     }
 }

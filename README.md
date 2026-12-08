@@ -39,6 +39,10 @@ Skat auf dem Light Phone III – offline gegen zwei Computergegner.
 - **Laufende Runde:** Sie wird nach jedem Zug gespeichert. Kommt ein Anruf dazwischen oder ist
   der Akku leer, geht es beim nächsten Öffnen mit `WEITERSPIELEN` genau dort weiter.
 - Unter `ANZEIGE`: Hell/Dunkel, die Namen der beiden Computergegner und ihre `ERFAHRUNG`.
+- **Updates:** Einmal am Tag schaut das Tool beim Öffnen auf GitHub nach, ob es unter Releases
+  eine neuere Version gibt. Wenn ja, steht auf dem Startbildschirm dezent
+  „Neue Version … verfügbar“. Ohne Netz passiert nichts, beim nächsten Öffnen versucht es es
+  wieder. Unter `ANZEIGE` → `UPDATES` lässt sich das abschalten.
 
 Noch nicht dabei: Schieben im Ramsch, Bockrunden, Seeger-Fabian-Wertung.
 
@@ -64,9 +68,11 @@ gelernt haben, und zweimal Tippen lässt sie von vorn anfangen.
 
 | Was | Wohin | Wozu |
 |---|---|---|
-| nichts | – | – |
+| eine Anfrage am Tag, ohne Daten von dir | api.github.com (neuestes Release dieses Repos) | nachsehen, ob es eine neuere Version gibt |
 
-- Das Tool braucht keine Berechtigungen und baut keine Verbindung ins Internet auf.
+- Das Spiel selbst läuft offline. Die einzige Berechtigung ist Internet, nur für die
+  Update-Prüfung; GitHub sieht dabei wie bei jedem Abruf die IP-Adresse und die Tool-Version.
+  Unter `ANZEIGE` → `UPDATES` abschaltbar.
 - Die Liste, die laufende Runde und das Gelernte der Computergegner liegen im privaten Speicher
   des Tools auf dem Telefon.
 
@@ -116,6 +122,8 @@ Der Code liegt in [`tool/src/main/kotlin/io/github/foxskat`](tool/src/main/kotli
 | `core/Experience.kt` | was die Computergegner aus den Spielen lernen |
 | `core/ScoreSheet.kt` | Liste und Sortierung der Hand |
 | `core/Texts.kt` | Texte für die Anzeige |
+| `core/Updates.kt` | wann nach Updates geschaut wird und Versionsvergleich |
+| `ui/UpdateCheck.kt` | die tägliche Anfrage bei GitHub |
 | `ui/…Screen.kt` | Oberfläche mit den Bausteinen der Light SDK |
 
 `core/` kommt ohne Android aus; die Tests dazu liegen in `tool/src/test`.
@@ -128,5 +136,5 @@ deren ursprüngliche README in `README.light-sdk.md` liegt.
 
 ## Für die offizielle Tool-Bibliothek
 
-Das Tool arbeitet komplett lokal, ohne Konto, ohne Tracking und ohne Werbung, und hat ein klares
-Ende (eine Runde). Damit passt es zu den [Tool Guidelines](TOOL_GUIDELINES.md).
+Das Tool arbeitet lokal (bis auf die abschaltbare Update-Prüfung), ohne Konto, ohne Tracking und
+ohne Werbung, und hat ein klares Ende (eine Runde). Damit passt es zu den [Tool Guidelines](TOOL_GUIDELINES.md).

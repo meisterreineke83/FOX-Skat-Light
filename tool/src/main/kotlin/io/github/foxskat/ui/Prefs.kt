@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.thelightphone.sdk.ui.LightThemeController
 import io.github.foxskat.core.Experience
@@ -66,6 +67,26 @@ class Prefs(private val store: DataStore<Preferences>) {
         store.edit { it[EXPERIENCE] = experience.encode() }
     }
 
+    /** Whether the tool may look at GitHub once a day for a newer version (default: yes). */
+    suspend fun loadUpdateCheck(): Boolean = store.data.first()[UPDATE_CHECK] ?: true
+
+    suspend fun saveUpdateCheck(on: Boolean) {
+        store.edit { it[UPDATE_CHECK] = on }
+    }
+
+    /** Time of the last successful look at GitHub and the newest version found there. */
+    suspend fun loadUpdateState(): Pair<Long?, String?> {
+        val p = store.data.first()
+        return p[LAST_UPDATE_CHECK] to p[LATEST_VERSION]
+    }
+
+    suspend fun saveUpdateState(checkedAtMillis: Long, latestVersion: String?) {
+        store.edit {
+            it[LAST_UPDATE_CHECK] = checkedAtMillis
+            if (latestVersion == null) it.remove(LATEST_VERSION) else it[LATEST_VERSION] = latestVersion
+        }
+    }
+
     companion object {
         private val LIGHT_THEME = booleanPreferencesKey("lightTheme")
         private val SHEET = stringPreferencesKey("scoreSheet")
@@ -73,5 +94,8 @@ class Prefs(private val store: DataStore<Preferences>) {
         private val RIGHT_NAME = stringPreferencesKey("rightName")
         private val ROUND = stringPreferencesKey("round")
         private val EXPERIENCE = stringPreferencesKey("experience")
+        private val UPDATE_CHECK = booleanPreferencesKey("updateCheck")
+        private val LAST_UPDATE_CHECK = longPreferencesKey("lastUpdateCheck")
+        private val LATEST_VERSION = stringPreferencesKey("latestVersion")
     }
 }

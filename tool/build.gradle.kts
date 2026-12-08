@@ -66,6 +66,11 @@ android {
         ignoreAssetsPatterns += "mlkit_barcode_models"
     }
 
+    // BuildConfig.VERSION_NAME: die eigene Version für die Update-Prüfung.
+    buildFeatures {
+        buildConfig = true
+    }
+
     lint {
         warningsAsErrors = false
         error += "RestrictedApi"
