@@ -31,8 +31,22 @@ class SettingsViewModel(dataStore: DataStore<Preferences>) : LightViewModel<Unit
     private val prefs = Prefs(dataStore)
     val version = Table.version
 
+    private val _updateCheck = MutableStateFlow(true)
+    val updateCheck: StateFlow<Boolean> = _updateCheck.asStateFlow()
+
     init {
         viewModelScope.launch { Table.ensureLoaded(prefs) }
+        viewModelScope.launch { _updateCheck.value = prefs.loadUpdateCheck() }
+    }
+
+    /** Switches the daily look at GitHub for a newer version on or off. */
+    fun toggleUpdateCheck() {
+        val on = !_updateCheck.value
+        _updateCheck.value = on
+        viewModelScope.launch {
+            prefs.saveUpdateCheck(on)
+            if (on) UpdateCheck.run(prefs) else UpdateCheck.clear()
+        }
     }
 
     fun toggleTheme() {
@@ -57,7 +71,7 @@ class SettingsViewModel(dataStore: DataStore<Preferences>) : LightViewModel<Unit
     }
 }
 
-/** ANZEIGE: light/dark, the names of the two computer players and what they have learned. */
+/** ANZEIGE: light/dark, the names of the two computer players, what they have learned and the update check. */
 class SettingsScreen(sealedActivity: SealedLightActivity) :
     LightScreen<Unit, SettingsViewModel>(sealedActivity) {
 
@@ -73,14 +87,15 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
         val colors by LightThemeController.colors.collectAsState()
         val isDark = colors == LightThemeColors.Dark
         val confirmForget by viewModel.confirmForget.collectAsState()
+        val updateCheck by viewModel.updateCheck.collectAsState()
 
         key(version) {
-            Settings(isDark, confirmForget)
+            Settings(isDark, confirmForget, updateCheck)
         }
     }
 
     @Composable
-    private fun Settings(isDark: Boolean, confirmForget: Boolean) {
+    private fun Settings(isDark: Boolean, confirmForget: Boolean, updateCheck: Boolean) {
         ToolScaffold(title = "Anzeige", onBack = { goBack() }) {
             MenuItem("HELL / DUNKEL", value = if (isDark) "DUNKEL" else "HELL") {
                 viewModel.toggleTheme()
@@ -98,9 +113,13 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
             MenuItem("ERFAHRUNG", value = if (confirmForget) "LÖSCHEN?" else if (games == 1) "1 SPIEL" else "$games SPIELE") {
                 viewModel.forgetExperience()
             }
+            MenuItem("UPDATES", value = if (updateCheck) "AN" else "AUS") {
+                viewModel.toggleUpdateCheck()
+            }
             HintText(
                 "Links spielt nach dir, rechts vor dir. Tippe auf einen Namen, um ihn zu ändern. " +
-                    "Die Computergegner lernen aus euren Spielen; zweimal auf ERFAHRUNG tippen lässt sie neu anfangen."
+                    "Die Computergegner lernen aus euren Spielen; zweimal auf ERFAHRUNG tippen lässt sie neu anfangen. " +
+                    "UPDATES: einmal am Tag bei GitHub nach einer neuen Version schauen."
             )
         }
     }
