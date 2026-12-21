@@ -64,7 +64,7 @@ class ScoreScreen(sealedActivity: SealedLightActivity) :
 
         ToolScaffold(
             title = "Liste",
-            subtitle = "${sheet.entries.size} Spiele",
+            subtitle = if (sheet.entries.size == 1) "1 Spiel" else "${sheet.entries.size} Spiele",
             onBack = { goBack() },
             rightButton = if (sheet.entries.isEmpty()) null else LightBarButton.Text(
                 if (confirm) "WIRKLICH?" else "LÖSCHEN",
