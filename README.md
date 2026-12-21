@@ -7,6 +7,8 @@ Skat auf dem Light Phone III – offline gegen zwei Computergegner.
   <img src="docs/screenshots/1-start.png" alt="Startbildschirm" width="260">
   <img src="docs/screenshots/2-spiel.png" alt="Spiel am Tisch" width="260">
   <img src="docs/screenshots/3-liste.png" alt="Liste" width="260">
+  <img src="docs/screenshots/4-reizen.png" alt="Reizen" width="260">
+  <img src="docs/screenshots/5-anzeige.png" alt="Anzeige" width="260">
 </p>
 
 ## Was es kann
