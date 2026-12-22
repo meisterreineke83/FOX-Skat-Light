@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.viewModelScope
@@ -93,10 +94,7 @@ class HomeScreen(sealedActivity: SealedLightActivity) :
                     PlayCards()
                 }
                 Tile("Liste", onClick = { navigateTo(::ScoreScreen) }) {
-                    PictogramView(Pictogram.TABLE, sizeUnits = 5.75f)
-                    if (sheet.entries.isNotEmpty()) {
-                        LightText("${sheet.total(Table.HUMAN)}", LightTextVariant.Copy, lighten = true)
-                    }
+                    Ranking(sheet)
                 }
             }
             Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
@@ -131,6 +129,35 @@ class HomeScreen(sealedActivity: SealedLightActivity) :
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
         )
+    }
+
+    /** The three players by points, like the head of a score sheet: "1. Marc 129". */
+    @Composable
+    private fun ColumnScope.Ranking(sheet: ScoreSheet) {
+        val ranked = (0..2).sortedByDescending { sheet.total(it) }
+        ranked.forEachIndexed { place, seat ->
+            if (place > 0) {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .padding(horizontal = 0.75f.gridUnitsAsDp())
+                        .height(0.075f.gridUnitsAsDp())
+                        .background(LightThemeTokens.colors.contentSecondary),
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 0.75f.gridUnitsAsDp()),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                LightText(
+                    text = "${place + 1}. ${Texts.seatName(seat)}",
+                    variant = LightTextVariant.Paragraph,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                LightText("${sheet.total(seat)}", LightTextVariant.Paragraph, lighten = true, maxLines = 1)
+            }
+        }
     }
 
     /** Two fanned cards, the front one says "Play". */
