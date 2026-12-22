@@ -60,7 +60,7 @@ const val CARDS_PER_ROW_WITH_SKAT = 6
  * Variation selector that asks for the plain text glyph of a suit symbol instead of the wide
  * colour emoji, so that "♣10" fits on a card.
  */
-private const val TEXT_STYLE = "\uFE0E"
+internal const val TEXT_STYLE = "\uFE0E"
 
 /** Minimum number of hand rows, so a short hand keeps its place instead of sliding down. */
 private const val MIN_HAND_ROWS = 2

@@ -57,7 +57,7 @@ class SettingsViewModel(dataStore: DataStore<Preferences>) : LightViewModel<Unit
     }
 }
 
-/** ANZEIGE: light/dark, the names of the two computer players and what they have learned. */
+/** Settings behind the gear: light/dark, the names of the two computer players and what they have learned. */
 class SettingsScreen(sealedActivity: SealedLightActivity) :
     LightScreen<Unit, SettingsViewModel>(sealedActivity) {
 
@@ -81,7 +81,7 @@ class SettingsScreen(sealedActivity: SealedLightActivity) :
 
     @Composable
     private fun Settings(isDark: Boolean, confirmForget: Boolean) {
-        ToolScaffold(title = "Anzeige", onBack = { goBack() }) {
+        ToolScaffold(title = "Einstellungen", onBack = { goBack() }) {
             MenuItem("HELL / DUNKEL", value = if (isDark) "DUNKEL" else "HELL") {
                 viewModel.toggleTheme()
             }
