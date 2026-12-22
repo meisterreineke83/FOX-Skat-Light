@@ -14,7 +14,7 @@ Skat auf dem Light Phone III – offline gegen zwei Computergegner.
 ## Was es kann
 
 - **Ein Spieler gegen zwei Computergegner** (Marc links, Martin rechts; die Namen lassen sich
-  unter `ANZEIGE` ändern), nach den Regeln der
+  über das Zahnrad ändern), nach den Regeln der
   Internationalen Skatordnung. Geber, Vorhand, Mittelhand und Hinterhand wechseln jede Runde.
 - **Reizen:** Mittelhand sagt, Vorhand hört, danach Hinterhand. Unten tippst du `PASSE`, `JA` oder den
   nächsten Reizwert. Haben beide anderen gepasst, kannst du als Vorhand für 18 spielen.
@@ -39,8 +39,8 @@ Skat auf dem Light Phone III – offline gegen zwei Computergegner.
   unterstrichen. Trümpfe auf deiner Hand haben unten einen schwarzen Balken.
 - **Liste** mit allen Spielen und dem Zwischenstand oben. Sie bleibt gespeichert.
 - **Laufende Runde:** Sie wird nach jedem Zug gespeichert. Kommt ein Anruf dazwischen oder ist
-  der Akku leer, geht es beim nächsten Öffnen mit `WEITERSPIELEN` genau dort weiter.
-- Unter `ANZEIGE`: Hell/Dunkel, die Namen der beiden Computergegner und ihre `ERFAHRUNG`.
+  der Akku leer, geht es beim nächsten Öffnen über die Karten („Play“) genau dort weiter.
+- Hinter dem Zahnrad: Hell/Dunkel, die Namen der beiden Computergegner und ihre `ERFAHRUNG`.
 
 Noch nicht dabei: Schieben im Ramsch, Bockrunden, Seeger-Fabian-Wertung.
 
@@ -59,7 +59,7 @@ rund 8 Punkte je Spiel mehr (`StrengthTest`).
 Kontra geben. Gewinnen sie als Alleinspieler, werden sie etwas mutiger, verlieren sie, deutlich
 vorsichtiger. Ein Kontra, das trotzdem verloren geht, macht sie vorsichtiger mit Kontra; verlierst
 du ein Spiel, ohne dass sie Kontra gegeben haben, geben sie künftig eher Kontra. Das Gelernte bleibt
-auf dem Telefon gespeichert; unter `ANZEIGE` → `ERFAHRUNG` steht, aus wie vielen Spielen sie schon
+auf dem Telefon gespeichert; hinter dem Zahnrad unter `ERFAHRUNG` steht, aus wie vielen Spielen sie schon
 gelernt haben, und zweimal Tippen lässt sie von vorn anfangen.
 
 ## Datenschutz
