@@ -3,6 +3,7 @@ package io.github.foxskat.core
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
@@ -194,5 +195,39 @@ class TextsTest {
         r.declare(0, Contract(GameKind.GRAND))
         while (r.phase == Phase.PLAYING) Ai.act(r, r.activeSeat!!)
         assertTrue(Texts.result(r).startsWith("Du hast Grand mit "))
+    }
+
+    @Test
+    fun winnerLineNamesWhoWonTheRound() {
+        var checked = 0
+        repeat(200) { i ->
+            val r = Round(dealer = i % 3, deck = Card.DECK.shuffled(Random(500 + i)))
+            assertNull(Texts.winnerLine(r), "Vor dem Ende gibt es keinen Gewinner")
+            while (r.activeSeat != null) Ai.act(r, r.activeSeat!!)
+            val line = Texts.winnerLine(r)
+            val s = r.settlement ?: return@repeat
+            checked++
+            val human = r.declarer == 0
+            val expected = when {
+                s.won && human -> "Du gewinnst!"
+                s.won -> "${Texts.seatName(r.declarer)} gewinnt."
+                human -> "Marc und Martin gewinnen."
+                else -> "Du gewinnst mit ${Texts.seatName(3 - r.declarer)}!"
+            }
+            assertEquals(expected, line)
+        }
+        assertTrue(checked > 100)
+    }
+
+    @Test
+    fun ramschWinnersAreThoseWhoDidNotLose() {
+        val r = Round(dealer = 0, deck = Card.DECK.shuffled(Random(3)))
+        r.pass(r.mittelhand); r.pass(r.hinterhand); r.pass(r.vorhand)
+        while (r.phase == Phase.PLAYING) Ai.act(r, r.activeSeat!!)
+        val result = r.ramschResult!!
+        val expected = result.durchmarsch?.let { listOf(it) } ?: (0..2).filter { it !in result.losers }
+        assertEquals(expected, Texts.winners(r))
+        assertEquals("1 Auge", Texts.points(1))
+        assertEquals("0 Augen", Texts.points(0))
     }
 }

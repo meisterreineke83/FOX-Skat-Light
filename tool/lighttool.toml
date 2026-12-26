@@ -1,8 +1,8 @@
 [tool]
 id = "io.github.foxskat"
 label = "Skat"
-versionCode = 15
-versionName = "0.4.8"
+versionCode = 16
+versionName = "0.4.9"
 # Skat läuft komplett offline, deshalb braucht das Tool keine Berechtigungen.
 permissions = []
 capabilities = []
