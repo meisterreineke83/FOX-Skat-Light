@@ -90,6 +90,18 @@ class GameScreen(sealedActivity: SealedLightActivity) :
                             )
                         }
                     }
+                    // At the end the winner comes first, in large letters.
+                    if (over) {
+                        Texts.winnerLine(round)?.let {
+                            LightText(
+                                text = it,
+                                variant = LightTextVariant.Subheading,
+                                align = TextAlign.Center,
+                                maxLines = 2,
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 1f.gridUnitsAsDp()),
+                            )
+                        }
+                    }
                     // What is going on comes before the table, so it is never the part that gets cut off.
                     LightText(
                         text = Texts.status(round),
@@ -101,6 +113,8 @@ class GameScreen(sealedActivity: SealedLightActivity) :
                             .padding(horizontal = 1f.gridUnitsAsDp(), vertical = 0.25f.gridUnitsAsDp()),
                     )
                     if (over) {
+                        // The last trick stays on the table, so you see how the round ended.
+                        if (round.tricks.isNotEmpty()) TableView(round)
                         if (round.contract != null) {
                             HintText("Skat: ${round.initialSkat.joinToString(" ")}" +
                                 if (round.pickedUpSkat) " · gedrückt: ${round.skat.joinToString(" ")}" else "")
@@ -170,10 +184,13 @@ class GameScreen(sealedActivity: SealedLightActivity) :
      * place holds the card that player put into the current trick (or the last trick, with the
      * winner's card inverted); before that it holds the player's last word in bidding.
      * Your own place sits a little lower, so the three form a triangle as at a real table.
+     * When the round is over it keeps showing the last trick, with each player's card points
+     * (or tricks in a Null game) below.
      */
     @Composable
     private fun TableView(round: Round) {
-        val playing = round.phase == Phase.PLAYING
+        val finished = round.phase == Phase.FINISHED
+        val playing = round.phase == Phase.PLAYING || finished
         val current = round.currentTrick
         val last = round.tricks.lastOrNull()
         val showLast = current.isEmpty() && last != null
@@ -199,7 +216,11 @@ class GameScreen(sealedActivity: SealedLightActivity) :
                     declarer = seat == round.declarer,
                     active = seat == round.activeSeat,
                     slot = slot,
-                    detail = if (playing) Texts.tricks(round.tricksOf(seat).size) else Texts.position(round, seat),
+                    detail = when {
+                        finished && round.contract?.kind != GameKind.NULL -> Texts.points(round.pointsOf(seat))
+                        playing -> Texts.tricks(round.tricksOf(seat).size)
+                        else -> Texts.position(round, seat)
+                    },
                     modifier = Modifier
                         .weight(1f)
                         .padding(top = if (seat == Table.HUMAN) OWN_SEAT_DROP_UNITS.gridUnitsAsDp() else 0.dp),

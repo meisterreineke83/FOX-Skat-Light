@@ -27,6 +27,9 @@ Skat auf dem Light Phone III – offline gegen zwei Computergegner.
 - **Ausspielen:** Karte antippen (sie wird hervorgehoben), noch einmal tippen spielt sie.
   Karten, die du nicht bedienen darfst, sind abgeblendet. Der letzte Stich bleibt stehen, bis
   der nächste beginnt.
+- **Rundenende:** Nach der letzten Karte steht oben groß, wer gewonnen hat, darunter das Ergebnis.
+  Der letzte Stich bleibt auf dem Tisch liegen (die stechende Karte hervorgehoben), unter jedem
+  Platz stehen die Augen. Mit `WEITER` beginnt die nächste Runde.
 - **Kontra und Re:** Vor der ersten Karte fragt das Spiel jeden Gegenspieler, der beim Reizen
   mindestens 18 gesagt oder gehalten hat, ob er Kontra gibt (unten `WEITER` oder `KONTRA`).
   Nach einem Kontra kann der Alleinspieler `RE` sagen. Kontra verdoppelt das Ergebnis, Re

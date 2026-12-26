@@ -59,6 +59,31 @@ object Texts {
         }
     }
 
+    /** Seats that won the finished round; empty before the end, when all passed, or if nobody won a Ramsch. */
+    fun winners(round: Round): List<Int> {
+        round.ramschResult?.let { r ->
+            return r.durchmarsch?.let { listOf(it) } ?: (0..2).filter { it !in r.losers }
+        }
+        val s = round.settlement ?: return emptyList()
+        return if (s.won) listOf(round.declarer) else (0..2).filter { it != round.declarer }
+    }
+
+    /** Headline at the end of a round, e.g. "Du gewinnst mit Martin." or "Marc gewinnt."; null if nobody won. */
+    fun winnerLine(round: Round, human: Int = 0): String? {
+        val seats = winners(round)
+        val others = seats.filter { it != human }.map(::seatName)
+        return when {
+            seats.isEmpty() -> null
+            human in seats && others.isEmpty() -> "Du gewinnst!"
+            human in seats -> "Du gewinnst mit ${others.joinToString(" und ")}!"
+            others.size == 1 -> "${others[0]} gewinnt."
+            else -> "${others.joinToString(" und ")} gewinnen."
+        }
+    }
+
+    /** "1 Auge", "61 Augen". */
+    fun points(count: Int): String = if (count == 1) "1 Auge" else "$count Augen"
+
     fun result(round: Round, human: Int = 0): String {
         round.ramschResult?.let { return ramschResult(it) }
         val s = round.settlement ?: return ""
